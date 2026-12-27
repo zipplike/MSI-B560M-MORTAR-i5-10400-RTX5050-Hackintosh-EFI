@@ -35,3 +35,39 @@ macOS Sequoia 15.8.5。**不要升级到 Tahoe**，5050 驱动不支持。
 
 ## 说明
 用 1401 / NullMoth 方案制作，第三方显卡驱动，SIP 已降低。仅供参考，风险自担，重要文件别只放 macOS 里。
+
+---
+
+# English Version
+
+# Hackintosh EFI: MSI B560M MORTAR + i5-10400 + RTX 5050
+
+Tested working OpenCore EFI from my own PC, shared for reference.
+
+Except WiFi via HeliPort and no AirDrop, everything works. **RTX 5050 is driven**, 165Hz, audio, Bluetooth and Ethernet all work.
+
+## Hardware
+- CPU: Intel i5-10400
+- Motherboard: MSI MAG B560M MORTAR WIFI
+- GPU: NVIDIA RTX 5050 8GB
+- RAM: 16GB
+- Storage: Kingston SA400 240GB SSD for macOS, NVMe for Windows dual boot
+- WiFi/Bluetooth: Intel AX210
+- Audio: Realtek ALC897
+- Monitor: 1080p 165Hz via DP
+
+## Works
+- RTX 5050 driver, 165Hz
+- Audio, Bluetooth, Ethernet
+- WiFi via HeliPort
+- Dual boot Windows / macOS
+- No AirDrop / Handoff
+- Sleep untested, USB mapping not done
+
+## macOS
+Sequoia 15.8.5. Do NOT upgrade to Tahoe, RTX 5050 driver unsupported.
+
+## Before use
+Generate your own SMBIOS serials (blanked), fill your own WiFi (blanked). BIOS: Secure Boot off, CSM off, Above 4G on, Re-Size BAR on, DVMT 64MB. EFI zip in Releases, put BOOT + OC into EFI partition.
+
+Built with 1401 / NullMoth, SIP lowered. Reference only, use at your own risk.
