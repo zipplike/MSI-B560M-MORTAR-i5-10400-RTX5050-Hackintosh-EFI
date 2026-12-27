@@ -1,34 +1,37 @@
-# Hackintosh EFI — MSI MAG B560M MORTAR WIFI + i5-10400 + RTX 5050
+# 黑苹果 EFI 分享：微星 B560M 迫击炮 + i5-10400 + RTX 5050
 
-OpenCore EFI shared for reference. Built with 1401 / NullMoth, tested working.
+这是我自己电脑上实测能用的 OpenCore EFI，分享给同配置的朋友参考，少走弯路。
 
-## Hardware
-- CPU: Intel Core i5-10400 (Comet Lake), UHD Graphics 630 (headless)
-- Motherboard: MSI MAG B560M MORTAR WIFI (MS-7D17)
-- GPU: NVIDIA GeForce RTX 5050 8GB (NullMoth driver, Metal 3, 1920x1080 @165Hz)
-- RAM: 16GB
-- Storage: KINGSTON SA400 240GB SATA SSD (macOS), KINGSTON SKC2500M8 500GB NVMe (Windows)
-- WiFi/Bluetooth: Intel Wi-Fi 6E AX210 (itlwm + HeliPort, no AirDrop/Handoff)
-- Ethernet: Realtek Gaming 2.5GbE
-- Audio: Realtek ALC897, alcid=13
-- Monitor: TITAN ARMY P24A2G 1080p 165Hz, DP from RTX 5050
+## 一句话总结
+除了 WiFi 需要用 HeliPort 连接、没有隔空投送 AirDrop 以外，其他功能全部正常。最重要的是：**RTX 5050 显卡可以驱动**，165Hz 高刷、声音、蓝牙、有线网都正常。
 
-## macOS
-- macOS Sequoia 15.8.5, SMBIOS iMac20,1
-- Do NOT upgrade to Tahoe (RTX 5050 driver unsupported)
-- SIP lowered by 1401 (unsigned NullMoth driver)
+## 我的电脑配置
+- CPU：Intel i5-10400
+- 主板：微星 MAG B560M MORTAR WIFI（迫击炮）
+- 显卡：NVIDIA RTX 5050 8GB
+- 内存：16GB
+- 硬盘：金士顿 SA400 240GB 固态装 macOS，另一块 NVMe 装 Windows 双系统
+- 网卡：Intel AX210（WiFi + 蓝牙）
+- 声卡：Realtek ALC897
+- 显示器：1080p 165Hz，DP 线插显卡
 
-## BIOS
-- Secure Boot: Disabled, CSM: Disabled / UEFI, Above 4G: Enabled
-- Re-Size BAR: Enabled, DVMT: 64MB, IGD Multi-Monitor: Enabled
-- First GPU: PEG, Fast Boot: Disabled, XHCI Hand-off: Enabled
+## 能用什么
+- ✅ RTX 5050 驱动，165Hz
+- ✅ 声音、蓝牙、有线网络
+- ✅ WiFi（用 HeliPort 软件连接，不是原生 WiFi 图标）
+- ✅ 双系统开机选 Windows / macOS
+- ❌ 隔空投送 AirDrop、接力没有（AX210 网卡限制）
+- ⚠️ 睡眠没测，我习惯关机
+- ⚠️ USB 端口映射还没做，日常口够用
 
-## Before use
-- Generate your own SMBIOS serials (SystemSerialNumber / MLB / SystemUUID / ROM are blanked)
-- Fill your own WiFi SSID/password in itlwm.kext Info.plist (blanked)
-- USB port mapping not done yet
-- Sleep untested
-- OpenCore theme: Acidanthera Syrah
+## 系统版本
+macOS Sequoia 15.8.5。**不要升级到 Tahoe**，5050 驱动不支持。
 
-## Disclaimer
-For reference only, use at your own risk. Hackintosh is not supported by Apple.
+## 使用前注意
+1. 先生成你自己的序列号三码（我已清空），不要直接用别人的
+2. WiFi 账号密码我已清空，自己填 itlwm 里的
+3. BIOS：关 Secure Boot、关 CSM、开 Above 4G、开 Re-Size BAR、DVMT 64MB
+4. EFI 下载在 Releases 里，解压后 BOOT + OC 两个文件夹放进 EFI 分区
+
+## 说明
+用 1401 / NullMoth 方案制作，第三方显卡驱动，SIP 已降低。仅供参考，风险自担，重要文件别只放 macOS 里。
